@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Chore</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <%- include('../partials/header') %>
+  <main class="container">
+    <h2>Add Chore</h2>
+
+    <!-- FIX*** -->
+    <% if (typeof error !== 'undefined') { %>
+      <p class="alert"><%= error %></p>
+    <% } %>
+
+    <form method="POST" action="/chores">
+      <label>Title<input type="text" name="title" placeholder="3-80 characters"></label>
+      <label>Room
+        <select name="room" required>
+          <option>Kitchen</option>
+          <option>Living Room</option>
+          <option>Bathroom</option>
+          <option>Bedroom</option>
+          <option>Garage</option>
+          <option>Yard</option>
+          <option>Other</option>
+          </select>
+      </label>
+      <label>Priority
+        <select name="priority" required>
+          <option>Low</option>
+          <option>Medium</option>
+          <option>High</option>
+        </select>
+      </label>
+      <label>Assignee <input type="text" name="assignee"></label>
+      <label>Due Dates <input type="datetime-local"></label>
+      <label>Notes<textarea name="notes" rows="3" placeholder="under 500 characters"></textarea></label>
+      <label>Completed
+        <select name="completed">
+          <option value="true">True</option>
+          <option value="false">False</option>
+        </select>
+      </label>
+      <button>Add</button>
+    </form>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>

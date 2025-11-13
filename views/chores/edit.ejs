@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Chore</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <%- include('../partials/header') %>
+  <main class="container">
+    <h2>Edit Chore</h2>
+
+    <!-- FIX*** -->
+    <% if (typeof error !== 'undefined') { %>
+      <p class="alert"><%= error %></p>
+    <% } %>
+
+
+    <form method="post" action="/chores/<%= chore._id %>?_method=PUT">
+      <label>Title<input type="text" name="title" value="<%= chore.title %>" required></label>
+      <label>Room
+        <select name="room" required value="<%= chore.room %>">
+          <option>Kitchen</option>
+          <option>Living Room</option>
+          <option>Bathroom</option>
+          <option>Bedroom</option>
+          <option>Garage</option>
+          <option>Yard</option>
+          <option>Other</option>
+          </select>
+      </label>
+      <label>Priority
+        <select name="priority" required value="<%= chore.priority %>">
+          <option>Low</option>
+          <option>Medium</option>
+          <option>High</option>
+        </select>
+      </label>
+      <label>Assignee <input type="text" name="assignee" value="<%= chore.assignee %>"></label>
+      <label>Due Dates <input type="datetime-local"></label>
+      <div class="pre-notes">
+        <h3>Previous Notes</h3>
+        <p><%= chore.notes %></p>
+      </div>
+      
+      <label>Notes<textarea name="notes" rows="3" placeholder="under 500 characters" ></textarea></label>
+      <label>Completed
+        <select name="completed">
+          <option value="true">True</option>
+          <option value="false">False</option>
+        </select>
+      </label>
+      <button>Save</button>
+    </form>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# Node Modules
+node_modules/
+
+# Enviornmental variables
+.env
+.env.local
+.env.*
+
+#NextJS Compile Folder
+.next

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chores</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <%- include('../partials/header') %>
+  <main class="container">
+    <h2>To-Do List</h2>
+    <form class="filters" method="get">
+      <input type="text" name="search" value="<%= search %>" placeholder="Search name, assignee, and notes">
+      <select name="room">
+        <option value="">All Rooms</option>
+        <option value="Kitchen" <%= room==='Kitchen'?'selected':'' %>>Kitchen</option>
+        <option value="Living Room" <%= room==='Living Room'?'selected':'' %>>Living Room</option>
+        <option value="Bathroom" <%= room==='Bathroom'?'selected':'' %>>Bathroom</option>
+        <option value="Bedroom" <%= room==='Bedroom'?'selected':'' %>>Bedroom</option>
+        <option value="Garage" <%= room==='Garage'?'selected':'' %>>Garage</option>
+        <option value="Yard" <%= room==='Yard'?'selected':'' %>>Yard</option>
+        <option value="Other" <%= room==='Other'?'selected':'' %>>Other</option>
+        
+      </select>
+      <button>Filter</button>
+      
+      
+      
+    </form>
+      <button id="show" class="invisible">Show Completed</button>
+      <button id="hide" class="visible">Hide Completed</button>
+    <table>
+      <thead><tr><th>Title</th><th>Room</th><th>Priority</th><th>Assignee</th><th>Due Date</th><th></th><th>Completed</th></tr></thead>
+      <tbody>
+        <% if (chores.length === 0) { %>
+          <tr><td colspan="6"><em>No chores match your search.</em></td></tr>
+        <% } %>
+            <% chores.forEach(function(s){ %>
+              <% if(s.completed){ %>
+              return<tr class="completed" key="<%= s._id %>">
+                <td><a href="/chores/<%= s._id %>"><%= s.title %></a></td>
+                <td><%= s.room %></td>
+                <td><%= s.priority %></td>
+                <td><%= s.assignee %></td>
+                <td><%= s.completed %></td>
+                <td class="actions">
+                  <a href="/chores/<%= s._id %>/edit">Edit</a>
+                  <form method="post" action="/chores/<%= s._id %>?_method=DELETE" onsubmit="return confirm('Delete this chore?');">
+                    <button>Delete</button>
+                  </form>
+                </td>
+                <td class="last-co"><div></div></td>
+              </tr>
+              <% }else{ %>
+                <tr class="uncompleted"key="<%= s._id %>">
+                <td><a href="/chores/<%= s._id %>"><%= s.title %></a></td>
+                <td><%= s.room %></td>
+                <td><%= s.priority %></td>
+                <td><%= s.assignee %></td>
+                <td><%= s.dueDate %></td>
+                <td class="actions">
+                  <a href="/chores/<%= s._id %>/edit">Edit</a>
+                  <form method="post" action="/chores/<%= s._id %>?_method=DELETE" onsubmit="return confirm('Delete this chore?');">
+                    <button>Delete</button>
+                  </form>
+                </td>
+                <td class="last-un"><div></div></td>
+              </tr>
+              <% } %>
+            <% }) %>
+      </tbody>
+    </table>
+  </main>
+  <script>
+    document.getElementById("show").addEventListener("click", function() {
+      other = document.getElementById("hide")
+      this.style.display = "none";
+      other.style.display = "block";
+
+      const toShow = document.querySelectorAll('.completed')
+      toShow.forEach(task => {
+        task.style.visibility = 'visible'
+      })
+    });
+    document.getElementById("hide").addEventListener("click", function() {
+      other = document.getElementById("show")
+      this.style.display = "none";
+      other.style.display = "block";
+      
+      const toHide = document.querySelectorAll('.completed')
+      toHide.forEach(task => {
+        task.style.visibility = 'collapse'
+      })
+    });
+  </script>
+  <%- include('../partials/footer') %>
+</body>
+</html>

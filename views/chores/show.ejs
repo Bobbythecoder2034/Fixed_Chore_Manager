@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= chore.title %></title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <%- include('../partials/header') %>
+  <main class="container">
+    <a href="/chores">&larr; Back</a>
+    <h2><%= chore.title %></h2>
+    <ul class="detail">
+      <li><strong>Room:</strong> <%= chore.room %></li>
+      <li><strong>Priority:</strong> <%= chore.priority %></li>
+      <li><strong>Notes:</strong> <%= chore.notes %></li>
+      <li><strong>Created:</strong> <%= chore.dueDate%></li>
+    </ul>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>
