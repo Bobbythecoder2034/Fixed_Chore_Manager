@@ -1,10 +1,11 @@
 import express from 'express';
 import Chore from '../models/Chore.js'
 const router = express.Router();
-let toggled
+
 // INDEX — list + basic search
 router.get('/', async (req, res) => {
-  const { search = '', room = '' } = req.query;
+
+  const { search = '', room = '', priority = '' } = req.query;
   const q = {}
   if (search) {
     const re = new RegExp(search, 'i');
@@ -18,10 +19,16 @@ router.get('/', async (req, res) => {
     ]
   }
     if(room) q.room = room
-    
+    if(priority) q.priority = priority
+    let total = await Chore.find({})
+    let completed = await Chore.find({completed: true})
+    total = total.length
+    completed = completed.length
+    console.log(completed)
+    let overdue = null
     const chores = await Chore.find(q).sort({createdAt: -1}).lean()
-    toggled = false
-  res.render('chores/index', { chores, search, room, toggled });
+    
+  res.render('chores/index', { chores, search, room, total, completed, overdue});
 });
 
 // NEW — show form
@@ -125,12 +132,5 @@ router.delete('/:id', async (req, res) => {
   res.redirect('/chores');
 });
 
-//toggle
-router.post('/toggleOff', async (req, res) => {
-  toggled = true
-  res.render('chores', {toggled})
-})
-
-  
 
 export default router;

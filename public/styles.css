@@ -110,3 +110,22 @@ a{ color:var(--accent); }
     width: 2rem;
     height: 2rem;
 }
+.space{
+    margin-top: .5rem;
+}
+.remove-pad{
+    padding: 0;
+}
+.table-center{
+    text-align: center;
+}
+.stats{
+    width: 10rem;
+    border: black solid 1px;
+    margin: 1rem;
+    padding: .5rem;
+}
+.top-container{
+    display: flex;
+    justify-content: space-evenly;
+}
