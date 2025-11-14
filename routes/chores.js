@@ -55,7 +55,6 @@ router.post('/', async (req, res) => {
     if (completed === 'true') completed = true;
     if (completed === 'false') completed = false;
     if (!deadline) deadline = undefined;
-    deadline = new Date(deadline).toISOString
     await Chore.create({
       title,
       room,
