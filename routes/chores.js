@@ -22,10 +22,19 @@ router.get('/', async (req, res) => {
     if(priority) q.priority = priority
     let total = await Chore.find({})
     let completed = await Chore.find({completed: true})
+    let allDated = await Chore.find({deadline: { $ne: null }})
+    let overdue = 0
+    allDated.forEach(chore=>{
+      console.log(chore.deadline + " < " + new Date())
+      console.log(chore.deadline < new Date())
+      if(chore.deadline < new Date()){
+        
+        overdue++
+      }
+    })
     total = total.length
     completed = completed.length
-    console.log(completed)
-    let overdue = null
+
     const chores = await Chore.find(q).sort({createdAt: -1}).lean()
     
   res.render('chores/index', { chores, search, room, total, completed, overdue});
@@ -40,19 +49,19 @@ router.get('/new', (req, res) => {
 router.post('/', async (req, res) => {
   try {
     console.log(req.body);
-    let { title, room, priority, assignee, dueDate, notes, completed } = req.body;
+    let { title, room, priority, assignee, deadline, notes, completed } = req.body;
 
     // clean up a few fields
     if (completed === 'true') completed = true;
     if (completed === 'false') completed = false;
-    if (!dueDate) dueDate = undefined;
-
+    if (!deadline) deadline = undefined;
+    deadline = new Date(deadline).toISOString
     await Chore.create({
       title,
       room,
       priority,
       assignee,
-      dueDate,
+      deadline,
       notes,
       completed,
     });
@@ -93,15 +102,15 @@ router.get('/:id/edit', async (req, res) => {
 //FIXED*** UPDATE
 router.put('/:id', async (req, res) => {
   try {
-    let { title, room, priority, assignee, dueDate, notes, completed } = req.body;
+    console.log(req.body);
+    let { title, room, priority, assignee, deadline, notes, completed } = req.body;
 
     if (completed === 'true') completed = true;
     if (completed === 'false') completed = false;
-    if (!dueDate) dueDate = undefined;
-
+    if (!deadline) deadline = undefined;
     const chore = await Chore.findByIdAndUpdate(
       req.params.id,
-      { title, room, priority, assignee, dueDate, notes, completed },
+      { title, room, priority, assignee, deadline, notes, completed },
       { new: true, runValidators: true }
     ).lean();
 

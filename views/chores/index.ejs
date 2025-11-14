@@ -63,7 +63,8 @@
                 <td><%= s.room %></td>
                 <td><%= s.priority %></td>
                 <td><%= s.assignee %></td>
-                <td><%= s.dueDate %></td>
+                
+                <td><%= s.deadline %></td>
                 <td class="actions">
                   <a href="/chores/<%= s._id %>/edit">Edit</a>
                   <form method="post" action="/chores/<%= s._id %>?_method=DELETE" onsubmit="return confirm('Delete this chore?');">

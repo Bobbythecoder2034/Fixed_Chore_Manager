@@ -22,7 +22,7 @@ const choreSchema = new mongoose.Schema(
       required: true,
     },
     assignee: { type: String, trim: true },
-    dueDate: { type: Date },
+    deadline: { type: Date },
     notes: { type: String },
     completed: { type: Boolean, default: false },
   },
